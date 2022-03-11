@@ -44,11 +44,11 @@ $ java
 
 If you get something like this:
 
-[[img src=TerminalJava.jpg width="500"]]
+<img src="https://user-images.githubusercontent.com/50317186/157876211-3e0d08b1-12ae-4ebc-86a9-556df7f959cc.jpg" alt="TerminalJava" width="500"/>
 
 it means that Java is in the path of your OS. Otherwise, you might have to install Java on your computer. Please visit [Java 8 website](https://www.oracle.com/technetwork/java/javase/downloads/jre8-downloads-2133155.html) and download the appropriate installer.
 
-In the version 1.0.7 and later, the package also implements the function getJavaVersion which checks whether Java is installed and returns the Java version. 
+In the version 1.0.7 and later, the package also implements the function <code>getJavaVersion</code> which checks whether Java is installed and returns the Java version. 
 
 ## How it works
 
