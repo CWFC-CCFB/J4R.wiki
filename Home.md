@@ -101,13 +101,7 @@ Function | Private server | Public server
 
 ## How to install the J4R package
 
-J4R has been tested on Linux and Windows. To install the latest release version, you can copy and paste this line of code in your R console:
-
-~~~R
-install.packages("https://sourceforge.net/projects/repiceasource/files/latest", repos = NULL,  type="source")
-~~~
-
-or altenatively, you can download the latest version from the repository (which can be a pre-release version though):
+J4R has been tested on Linux and Windows. To install the latest release version, you can copy and paste these lines in your R console:
 
 ~~~R
 library(remotes)
