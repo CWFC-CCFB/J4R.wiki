@@ -153,7 +153,7 @@ Server started
 
 #### Shutting down Java
 
-The server is shutted down through the shutdownJava function: 
+The server is shutted down through the <code>shutdownJava</code> function: 
 
 ~~~R
 shutdownJava()
@@ -170,7 +170,7 @@ Done.
 
 #### Creating a single object with a basic constructor
 
-Here, an ArrayList instance is created in Java and a reference is returned to the R environment and stored in mySimpleJavaObject.
+Here, an <code>ArrayList</code> instance is created in Java and a reference is returned to the R environment and stored in mySimpleJavaObject.
 
 ~~~R
 connectToJava()
