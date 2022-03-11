@@ -1,0 +1,345 @@
+## Starting the Java server and connecting to it
+
+~~~R
+connectToJava()
+~~~
+
+~~~R    
+Starting Java server...
+Server started
+[1] TRUE
+> 
+~~~
+
+## Shutting down Java
+
+The server is shutted down through the <code>shutdownJava</code> function: 
+
+~~~R
+shutdownJava()
+~~~
+
+~~~R
+Closing connections and removing sockets...
+Shutting down application...
+Done.
+> 
+~~~
+
+## Instantiation of Java object
+
+### Creating a single object with a basic constructor
+
+Here, an <code>ArrayList</code> instance is created in Java and a reference is returned to the R environment and stored in <code>mySimpleJavaObject</code>.
+
+~~~R
+connectToJava()
+mySimpleJavaObject <- createJavaObject("java.util.ArrayList")
+mySimpleJavaObject
+~~~
+
+~~~R
+[1] "java.util.ArrayList@1359777941"
+>  
+~~~
+
+### Creating a single object with a parameterized constructor
+
+Here, an <code>ArrayList</code> instance with a capacity of 3 is created, since R calls the constructor <code>ArrayList(int i)</code>. Again, a reference is returned to the R environment and stored in <code>mySimpleJavaObject</code>.
+
+~~~R
+mySimpleJavaObject <- createJavaObject("java.util.ArrayList", as.integer(3))
+mySimpleJavaObject
+~~~
+
+~~~R
+[1] "java.util.ArrayList@72991830"
+>
+~~~
+
+### Creating many objects with a parameterized constructor
+
+Here, three <code>ArrayList</code> instances are created with a capacity of 3, 4, and 5 respectively. The reference returned to the R environment is a <code>java.list</code> with three <code>java.object</code> instances in it.
+
+~~~R
+myArrayLists <- createJavaObject("java.util.ArrayList", 3:5)
+myArrayLists
+~~~
+
+~~~R
+[1] "[1] java.util.ArrayList@1835591298"
+[1] "[2] java.util.ArrayList@2137926115"
+[1] "[3] java.util.ArrayList@1856863407"
+>  
+~~~
+
+## Calling Java methods
+
+### Calling a method on a Java object
+
+In this example, the value of 15 is added to the <code>ArrayList</code> instance that was previously created. The method add returns a boolean. Then we call the method <code>.get(0)</code> on the same object. The value of 15 is then returned to R.   
+
+~~~R
+callJavaMethod(mySimpleJavaObject, "add", 15)
+~~~
+
+~~~R
+[1] TRUE
+>
+~~~
+
+~~~R
+callJavaMethod(mySimpleJavaObject, "get", as.integer(0))
+~~~
+
+~~~
+[1] 15
+>
+~~~
+
+Because <code>mySimpleJavaObject</code> is an instance of a Java object, the $ operator can also be used instead of the <code>callJavaMethod</code> as in the following example:
+
+~~~R
+mySimpleJavaObject$add(15)
+~~~
+
+~~~R
+[1] TRUE
+> 
+~~~
+
+~~~R
+mySimpleJavaObject$get(as.integer(0))
+~~~
+
+~~~R
+[1] 15
+>
+~~~
+
+### Calling a method several times on a Java object
+
+The values of 15, 16, and 17 are added to the <code>ArrayList</code> instance which now has 4 elements.
+
+~~~R
+callJavaMethod(mySimpleJavaObject, "add", 15:17)
+~~~
+
+~~~R
+[1] TRUE TRUE TRUE
+> 
+~~~
+
+The following code returns those four elements:
+
+~~~R
+callJavaMethod(mySimpleJavaObject, "get", 0:4)
+~~~
+
+~~~R
+[1] 15 15 15 16 17
+>
+~~~
+
+Note that the <code>getAllValuesFromListObject</code> function makes it possible to retrieve all the elements of a <code>List</code> instance in Java. Given the aforementioned context, the function yields the same result:
+
+~~~R
+getAllValuesFromListObject(mySimpleJavaObject)
+~~~
+
+~~~R
+[1] 15 15 15 16 17
+> 
+~~~
+
+### Calling a method on several Java objects of the same class 
+
+In this example, the value of 15 is added to each <code>ArrayList</code> instance contained in <code>myArrayLists</code>. Then the <code>get</code> method is called on the three <code>ArrayList</code> instances. Finally, the elements of the three <code>ArrayList</code> instances are removed through the <code>clear</code> method.
+
+~~~R
+callJavaMethod(myArrayLists, "add", 15)
+~~~
+
+~~~R
+[1] TRUE TRUE TRUE
+> 
+~~~
+
+~~~R
+callJavaMethod(myArrayLists, "get", as.integer(0))
+~~~
+
+~~~R
+[1] 15 15 15
+>
+~~~
+
+~~~R
+callJavaMethod(myArrayLists, "clear")
+~~~
+
+Equivalently, all these methods can be invoked using the $ operator:
+
+~~~R
+myArrayLists$add(15)
+~~~
+
+~~~R
+[1] TRUE TRUE TRUE
+>
+~~~
+
+~~~R
+myArrayLists$get(as.integer(0))
+~~~
+
+~~~R
+[1] 15 15 15
+>
+~~~
+
+~~~R
+myArrayLists$clear()
+~~~
+
+### Calling a method several times on many Java objects of the same class
+
+In this example, the values of 15, 16 and 17 are added to the first, second and third <code>ArrayList</code> instances, respectively:
+
+~~~R
+myArrayLists$add(15:17)
+~~~
+
+~~~R
+[1] TRUE TRUE TRUE
+> 
+~~~
+
+~~~R
+myArrayLists$get(as.integer(0))
+~~~
+
+~~~R
+[1] 15 16 17
+> 
+~~~
+
+## Static methods and Enum variables
+
+### Instantiating an Enum variable 
+
+In this example, the <code>Enum</code> variable <code>Species.Fagus_sylvatica</code> is instantiated. Then calling the method <code>name()</code> on this enum returns:
+
+~~~R
+beechEnum <- createJavaObject("repicea.simulation.species.REpiceaSpecies$Species", "Fagus_sylvatica")
+resultNameFunction <- callJavaMethod(beechEnum, "name")
+resultNameFunction
+~~~
+
+~~~R
+[1] "Fagus_sylvatica"
+>
+~~~
+
+**NOTE: The <code>Species</code> belongs to the repicea.jar, which is no longer included in the J4R package in versions 1.0.6 and later. Consequently, this example will not work. However, the way enum variables are instantiated in J4R is easily understood.** 
+
+### Calling a static method
+
+Static methods are also called through the <code>callJavaMethod</code> method except that the first argument is not a <code>java.object</code> instance but a string representing the name of the Java class. Here is an example:
+
+~~~R
+result <- callJavaMethod("java.lang.Math", "sqrt", c(3.5,4))
+result
+~~~
+
+~~~R
+[1] 1.870829 2.000000
+> 
+~~~
+
+
+## Arrays
+
+### Creating a 3x3 array of integers
+
+Arrays are created using the <code>createJavaObject</code> function as follows:
+
+~~~R
+myArray <- createJavaObject("int", 3, 3, isArray = TRUE)
+myArray
+~~~
+
+~~~R
+[1] "Two-dimension array of I@840307327"
+>
+~~~
+
+### Creating two one-dimension arrays
+
+The same function can be used to create several arrays:
+
+~~~R
+myArrays <- createJavaObject("int", c(3,3), isArray = TRUE)
+myArrays
+~~~
+
+~~~R 
+[1] "[1] One-dimension array of I@1544595063"
+[1] "[2] One-dimension array of I@1648001784"
+>
+~~~
+
+### Converting an R vector or matrix to a Java array
+
+The function <code>as.JavaArray</code> allows for the conversion of vectors and matrices into Java arrays. The <code>getAllValuesFromArray</code> function performs the back conversion. Here is an example with a vector:
+
+~~~R
+mySimpleArray <- as.JavaArray(7:9)
+mySimpleArray
+~~~
+
+~~~R
+[1] "One-dimension array of I@1614668074"
+> 
+~~~
+
+~~~R
+mySimpleArray$length
+[1] 3
+> 
+~~~
+
+~~~R
+getAllValuesFromArray(mySimpleArray)
+~~~
+
+~~~
+[1] 7 8 9
+>  
+~~~
+
+The same can apply to matrices:
+
+~~~R
+m <- matrix(data = 1:6, nrow=2, ncol=3)
+m
+~~~
+
+~~~R
+     [,1] [,2] [,3]
+[1,]    1    3    5
+[2,]    2    4    6
+> 
+~~~
+
+~~~R
+mySecondArray <- as.JavaArray(m)
+getAllValuesFromArray(mySecondArray)
+~~~
+
+~~~R
+     [,1] [,2] [,3]
+[1,]    1    3    5
+[2,]    2    4    6
+> 
+~~~
