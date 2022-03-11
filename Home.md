@@ -262,7 +262,10 @@ mySimpleJavaObject$get(as.integer(0))
 The values of 15, 16, and 17 are added to the ArrayList instance which now has 4 elements.
 
 ~~~R
-> callJavaMethod(mySimpleJavaObject, "add", 15:17)
+callJavaMethod(mySimpleJavaObject, "add", 15:17)
+~~~
+
+~~~R
 [1] TRUE TRUE TRUE
 > 
 ~~~
@@ -270,42 +273,73 @@ The values of 15, 16, and 17 are added to the ArrayList instance which now has 4
 The following code returns those four elements:
 
 ~~~R
-> callJavaMethod(mySimpleJavaObject, "get", 0:4)
+callJavaMethod(mySimpleJavaObject, "get", 0:4)
+~~~
+
+~~~R
 [1] 15 15 15 16 17
 >
 ~~~
 
-Note that the getAllValuesFromListObject function makes it possible to retrieve all the elements of a List instance in Java. Given the aforementioned context, the function yields the same result:
+Note that the <code>getAllValuesFromListObject</code> function makes it possible to retrieve all the elements of a List instance in Java. Given the aforementioned context, the function yields the same result:
 
 ~~~R
-> getAllValuesFromListObject(mySimpleJavaObject)
+getAllValuesFromListObject(mySimpleJavaObject)
+~~~
+
+~~~R
 [1] 15 15 15 16 17
 > 
 ~~~
 
-
 #### Calling a method on several Java objects of the same class 
 
-In this example, the value of 15 is added to each ArrayList instance contained in myArrayLists. Then the get method is called on the three ArrayList instances. Finally, the elements of the three ArrayList instances are removed through the clear method.
+In this example, the value of 15 is added to each <code>ArrayList</code> instance contained in <code>myArrayLists</code>. Then the <code>get</code> method is called on the three <code>ArrayList</code> instances. Finally, the elements of the three <code>ArrayList</code> instances are removed through the <code>clear</code> method.
 
 ~~~R
-> callJavaMethod(myArrayLists, "add", 15)
+callJavaMethod(myArrayLists, "add", 15)
+~~~
+
+~~~R
 [1] TRUE TRUE TRUE
-> callJavaMethod(myArrayLists, "get", as.integer(0))
-[1] 15 15 15
-> callJavaMethod(myArrayLists, "clear")
 > 
+~~~
+
+~~~R
+callJavaMethod(myArrayLists, "get", as.integer(0))
+~~~
+
+~~~R
+[1] 15 15 15
+>
+~~~
+
+~~~R
+callJavaMethod(myArrayLists, "clear")
 ~~~
 
 Equivalently, all these methods can be invoked using the $ operator:
 
 ~~~R
-> myArrayLists$add(15)
+myArrayLists$add(15)
+~~~
+
+~~~R
 [1] TRUE TRUE TRUE
-> myArrayLists$get(as.integer(0))
-[1] 15 15 15
-> myArrayLists$clear()
 >
+~~~
+
+~~~R
+myArrayLists$get(as.integer(0))
+~~~
+
+~~~R
+[1] 15 15 15
+>
+~~~
+
+~~~R
+myArrayLists$clear()
 ~~~
 
 #### Calling a method several times on many Java objects of the same class
