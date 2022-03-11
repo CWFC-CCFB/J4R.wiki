@@ -110,7 +110,11 @@ install.packages("https://sourceforge.net/projects/repiceasource/files/latest", 
 or altenatively, you can download the latest version from the repository (which can be a pre-release version though):
 
 ~~~R
-> install.packages("https://sourceforge.net/projects/repiceasource/files/latest", repos = NULL,  type="source")
+library(remotes)
+install_github("CWFC-CCFB/J4R")
+~~~
+
+~~~R
 Installing package into ‘/home/donenrique/R/x86_64-pc-linux-gnu-library/3.4’
 (as ‘lib’ is unspecified)
 trying URL 'https://sourceforge.net/projects/repiceasource/files/latest'
@@ -137,7 +141,10 @@ downloaded 3.1 MB
 #### Starting the Java server and connecting to it
 
 ~~~R
-> connectToJava()    
+connectToJava()
+~~~
+
+~~~R    
 Starting Java server...
 Server started
 [1] TRUE
@@ -149,7 +156,10 @@ Server started
 The server is shutted down through the shutdownJava function: 
 
 ~~~R
-> shutdownJava()
+shutdownJava()
+~~~
+
+~~~R
 Closing connections and removing sockets...
 Shutting down application...
 Done.
@@ -201,9 +211,18 @@ Here, three ArrayList instances are created with a capacity of 3, 4, and 5 respe
 In this example, the value of 15 is added to the ArrayList instance that was previously created. The method add returns a boolean. Then we call the method .get(0) on the same object. The value of 15 is then returned to R.   
 
 ~~~R
-> callJavaMethod(mySimpleJavaObject, "add", 15)
+callJavaMethod(mySimpleJavaObject, "add", 15)
+~~~
+
+~~~R
 [1] TRUE
-> callJavaMethod(mySimpleJavaObject, "get", as.integer(0))
+>
+~~~
+
+~~~R
+callJavaMethod(mySimpleJavaObject, "get", as.integer(0))
+~~~
+
 [1] 15
 >
 ~~~
