@@ -86,7 +86,7 @@ and the parameter type is an instance of class B, then the algortihm will return
 
 ### Connection to a public server
 
-Since version 1.1.0, additional features have been implemented in the J4R package and the Java library j4r.jar, so that it is now possible to connect to public servers hosting Java applications. Here, the term "public" means that the Java application might be accessed by many clients and that the server keeps running when the connections with the clients are closed. The Java application must include the Java library j4r.jar in its classpath and started prior to initiating a connection through the J4R package. An example is provided below in the section  ["Creating a public server and getting connecting to it"](https://sourceforge.net/p/repiceasource/wiki/J4R/#creating-a-public-server-and-getting-connected-to-it).
+Since version 1.1.0, additional features have been implemented in the J4R package and the Java library j4r.jar, so that it is now possible to connect to public servers hosting Java applications. Here, the term "public" means that the Java application might be accessed by many clients and that the server keeps running when the connections with the clients are closed. The Java application must include the Java library j4r.jar in its classpath and started prior to initiating a connection through the J4R package. An example is provided below in the section  ["Creating a public server and getting connecting to it"](https://github.com/CWFC-CCFB/J4R/wiki/Home/#creating-a-public-server-and-getting-connected-to-it). **IMPORTANT: The j4r java library does not contain a production server. It should never be used on a public network accessible from the web as its security features are not good enough to prevent hacker attacks. However, it can be used on a local area network (LAN).**
 
 When dealing with a public server, some functions are altered as follows:
 
@@ -101,13 +101,13 @@ Function | Private server | Public server
 
 ## How to install the J4R package
 
-J4R has been tested on Linux and Windows. It can be installed by copying and pasting this line of code in your R console:
+J4R has been tested on Linux and Windows. To install the latest release version, you can copy and paste this line of code in your R console:
 
 ~~~R
 install.packages("https://sourceforge.net/projects/repiceasource/files/latest", repos = NULL,  type="source")
 ~~~
 
-and you should get this 
+or altenatively, you can download the latest version from the repository (which can be a pre-release version though):
 
 ~~~R
 > install.packages("https://sourceforge.net/projects/repiceasource/files/latest", repos = NULL,  type="source")
