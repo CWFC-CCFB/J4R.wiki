@@ -173,9 +173,12 @@ Done.
 Here, an ArrayList instance is created in Java and a reference is returned to the R environment and stored in mySimpleJavaObject.
 
 ~~~R
-> connectToJava()
-> mySimpleJavaObject <- createJavaObject("java.util.ArrayList")
-> mySimpleJavaObject
+connectToJava()
+mySimpleJavaObject <- createJavaObject("java.util.ArrayList")
+mySimpleJavaObject
+~~~
+
+~~~R
 [1] "java.util.ArrayList@1359777941"
 >  
 ~~~
@@ -185,8 +188,11 @@ Here, an ArrayList instance is created in Java and a reference is returned to th
 Here, an ArrayList instance with a capacity of 3 is created, since R calls the constructor ArrayList(int i). Again, a reference is returned to the R environment and stored in mySimpleJavaObject.
 
 ~~~R
-> mySimpleJavaObject <- createJavaObject("java.util.ArrayList", as.integer(3))
-> mySimpleJavaObject
+mySimpleJavaObject <- createJavaObject("java.util.ArrayList", as.integer(3))
+mySimpleJavaObject
+~~~
+
+~~~R
 [1] "java.util.ArrayList@72991830"
 >
 ~~~
@@ -196,8 +202,11 @@ Here, an ArrayList instance with a capacity of 3 is created, since R calls the c
 Here, three ArrayList instances are created with a capacity of 3, 4, and 5 respectively. The reference returned to the R environment is a java.list with three java.object instances in it.
 
 ~~~R
-> myArrayLists <- createJavaObject("java.util.ArrayList", 3:5)
-> myArrayLists
+myArrayLists <- createJavaObject("java.util.ArrayList", 3:5)
+myArrayLists
+~~~
+
+~~~R
 [1] "[1] java.util.ArrayList@1835591298"
 [1] "[2] java.util.ArrayList@2137926115"
 [1] "[3] java.util.ArrayList@1856863407"
@@ -223,6 +232,7 @@ callJavaMethod(mySimpleJavaObject, "add", 15)
 callJavaMethod(mySimpleJavaObject, "get", as.integer(0))
 ~~~
 
+~~~
 [1] 15
 >
 ~~~
@@ -230,9 +240,19 @@ callJavaMethod(mySimpleJavaObject, "get", as.integer(0))
 Because mySimpleJavaObject is an instance of a Java object, the $ operator can also be used instead of the callJavaMethod as in the following example:
 
 ~~~R
-> mySimpleJavaObject$add(15)
+mySimpleJavaObject$add(15)
+~~~
+
+~~~R
 [1] TRUE
-> mySimpleJavaObject$get(as.integer(0))
+> 
+~~~
+
+~~~R
+mySimpleJavaObject$get(as.integer(0))
+~~~
+
+~~~R
 [1] 15
 >
 ~~~
