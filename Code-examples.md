@@ -412,7 +412,7 @@ Error: unexpected 'next' in:
 >
 ~~~
 
-The <code>next</code> word is a reserved words in R and it seems the R interpreter gets confused here. A workaround consists of replacing 
+The <code>next</code> word is a reserved word in R and it seems the R interpreter gets confused here. A workaround consists of replacing 
 
 ~~~R
   key <- iterator$next()
