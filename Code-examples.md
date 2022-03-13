@@ -370,3 +370,56 @@ while(iterator$hasNext()) {
 ~~~
 
 Note that calling the <code>next</code> method of the <code>Iterator</code> class through the <code>$</code> operator (e.g. <code>myIterator$next()</code>) is misinterpreted by the R interpreter. A workaround consists of using the <code>callJavaMethod</code> function instead.
+
+# Known issues
+
+## Performing String function on class names fails in J4R
+
+The following code will fail:
+~~~R
+callJavaMethod("java.util.ArrayList", "trim")
+~~~
+
+~~~R
+Error in .checkForExceptionInCallback(callback) : 
+java.lang.NoSuchMethodException: java.util.ArrayList.trim()
+>
+~~~
+
+Given that the first argument of the function matches a class name, J4R looks for a static <code>trim</code> method within the <code>ArrayList</code> class. The only workaround consists of using the appropriate R functions to work on such a character string.
+
+## Calling the <code>next</code> method in Java using the <code>$</code> operator
+
+The following code will fail:
+~~~R
+myHashTable <- createJavaObject("java.util.Hashtable")
+myHashTable$put("Monday", as.integer(1))
+myHashTable$put("Tuesday", as.integer(5))
+myHashTable$put("Wednesday", as.integer(7))
+
+iterator <- myHashTable$keySet()$iterator()
+while(iterator$hasNext()) {
+  key <- iterator$next()
+  value <- myHashTable$get(key)
+  print(paste("Key:", key, "; Value:", value))
+}
+~~~
+
+~~~R
+Error: unexpected 'next' in:
+"while(iterator$hasNext()) {
+    key <- iterator$next"
+>
+~~~
+
+The <code>next</code> word is a reserved words in R and it seems the R interpreter gets confused here. A workaround consists of replacing 
+
+~~~R
+  key <- iterator$next()
+~~~
+ 
+by
+
+~~~R
+  key <- callJavaMethod(iterator, "next")
+~~~
