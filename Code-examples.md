@@ -369,4 +369,4 @@ while(iterator$hasNext()) {
 > 
 ~~~
 
-Note that calling the <code>next</code> method of the <code>Iterator</code> class through the <code>$</code> operator (e.g. <code>myIterator$next()</code> is misinterpreted by the R interpreter. A workaround consists of using the <code>callJavaMethod</code> function instead.
+Note that calling the <code>next</code> method of the <code>Iterator</code> class through the <code>$</code> operator (e.g. <code>myIterator$next()</code>) is misinterpreted by the R interpreter. A workaround consists of using the <code>callJavaMethod</code> function instead.
