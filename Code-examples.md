@@ -1,4 +1,4 @@
-## Starting the Java server and connecting to it
+# Starting the Java server and connecting to it
 
 ~~~R
 connectToJava()
@@ -11,7 +11,7 @@ Server started
 > 
 ~~~
 
-## Shutting down Java
+# Shutting down Java
 
 The server is shutted down through the <code>shutdownJava</code> function: 
 
@@ -26,9 +26,9 @@ Done.
 > 
 ~~~
 
-## Instantiation of Java object
+# Instantiation of Java object
 
-### Creating a single object with a basic constructor
+## Creating a single object with a basic constructor
 
 Here, an <code>ArrayList</code> instance is created in Java and a reference is returned to the R environment and stored in <code>mySimpleJavaObject</code>.
 
@@ -43,7 +43,7 @@ mySimpleJavaObject
 >  
 ~~~
 
-### Creating a single object with a parameterized constructor
+## Creating a single object with a parameterized constructor
 
 Here, an <code>ArrayList</code> instance with a capacity of 3 is created, since R calls the constructor <code>ArrayList(int i)</code>. Again, a reference is returned to the R environment and stored in <code>mySimpleJavaObject</code>.
 
@@ -57,7 +57,7 @@ mySimpleJavaObject
 >
 ~~~
 
-### Creating many objects with a parameterized constructor
+## Creating many objects with a parameterized constructor
 
 Here, three <code>ArrayList</code> instances are created with a capacity of 3, 4, and 5 respectively. The reference returned to the R environment is a <code>java.list</code> with three <code>java.object</code> instances in it.
 
@@ -73,7 +73,7 @@ myArrayLists
 >  
 ~~~
 
-## Calling Java methods
+# Calling Java methods
 
 ### Calling a method on a Java object
 
