@@ -75,7 +75,7 @@ myArrayLists
 
 # Calling Java methods
 
-### Calling a method on a Java object
+## Calling a method on a Java object
 
 In this example, the value of 15 is added to the <code>ArrayList</code> instance that was previously created. The method add returns a boolean. Then we call the method <code>.get(0)</code> on the same object. The value of 15 is then returned to R.   
 
@@ -117,7 +117,7 @@ mySimpleJavaObject$get(as.integer(0))
 >
 ~~~
 
-### Calling a method several times on a Java object
+## Calling a method several times on a Java object
 
 The values of 15, 16, and 17 are added to the <code>ArrayList</code> instance which now has 4 elements.
 
@@ -152,7 +152,7 @@ getAllValuesFromListObject(mySimpleJavaObject)
 > 
 ~~~
 
-### Calling a method on several Java objects of the same class 
+## Calling a method on several Java objects of the same class 
 
 In this example, the value of 15 is added to each <code>ArrayList</code> instance contained in <code>myArrayLists</code>. Then the <code>get</code> method is called on the three <code>ArrayList</code> instances. Finally, the elements of the three <code>ArrayList</code> instances are removed through the <code>clear</code> method.
 
@@ -202,7 +202,7 @@ myArrayLists$get(as.integer(0))
 myArrayLists$clear()
 ~~~
 
-### Calling a method several times on many Java objects of the same class
+## Calling a method several times on many Java objects of the same class
 
 In this example, the values of 15, 16 and 17 are added to the first, second and third <code>ArrayList</code> instances, respectively:
 
@@ -224,9 +224,9 @@ myArrayLists$get(as.integer(0))
 > 
 ~~~
 
-## Static methods and Enum variables
+# Static methods and Enum variables
 
-### Instantiating an Enum variable 
+## Instantiating an Enum variable 
 
 In this example, the <code>Enum</code> variable <code>Species.Fagus_sylvatica</code> is instantiated. Then calling the method <code>name()</code> on this enum returns:
 
@@ -243,7 +243,7 @@ resultNameFunction
 
 **NOTE: The <code>Species</code> belongs to the repicea.jar, which is no longer included in the J4R package in versions 1.0.6 and later. Consequently, this example will not work. However, the way enum variables are instantiated in J4R is easily understood.** 
 
-### Calling a static method
+## Calling a static method
 
 Static methods are also called through the <code>callJavaMethod</code> method except that the first argument is not a <code>java.object</code> instance but a string representing the name of the Java class. Here is an example:
 
@@ -258,9 +258,9 @@ result
 ~~~
 
 
-## Arrays
+# Arrays
 
-### Creating a 3x3 array of integers
+## Creating a 3x3 array of integers
 
 Arrays are created using the <code>createJavaObject</code> function as follows:
 
@@ -274,7 +274,7 @@ myArray
 >
 ~~~
 
-### Creating two one-dimension arrays
+## Creating two one-dimension arrays
 
 The same function can be used to create several arrays:
 
@@ -289,7 +289,7 @@ myArrays
 >
 ~~~
 
-### Converting an R vector or matrix to a Java array
+## Converting an R vector or matrix to a Java array
 
 The function <code>as.JavaArray</code> allows for the conversion of vectors and matrices into Java arrays. The <code>getAllValuesFromArray</code> function performs the back conversion. Here is an example with a vector:
 
@@ -344,7 +344,7 @@ getAllValuesFromArray(mySecondArray)
 > 
 ~~~
 
-## Iterating on maps and collections
+# Iterating on maps and collections
 
 It is not possible to declare a Java "for" loop within the R environment. However, it is possible to iterate on maps and collections through an <code>iterator</code> instance as in the following example:
 
