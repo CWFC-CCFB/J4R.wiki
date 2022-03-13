@@ -373,7 +373,7 @@ Note that calling the <code>next</code> method of the <code>Iterator</code> clas
 
 # Known issues
 
-## Performing String function on class names fails in J4R
+## Calling String methods on class names fails in J4R
 
 The following code will fail:
 ~~~R
