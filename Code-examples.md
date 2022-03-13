@@ -344,7 +344,7 @@ getAllValuesFromArray(mySecondArray)
 > 
 ~~~
 
-### Iterating on maps and collections
+## Iterating on maps and collections
 
 It is not possible to declare a Java for loop within the R environment. However, it is possible to iterate on maps and collections through an <code>iterator</code> instance as in the following example:
 
