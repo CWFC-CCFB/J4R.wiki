@@ -343,3 +343,30 @@ getAllValuesFromArray(mySecondArray)
 [2,]    2    4    6
 > 
 ~~~
+
+### Iterating on maps and collections
+
+It is not possible to declare a Java for loop within the R environment. However, it is possible to iterate on maps and collections through an <code>iterator</code> instance as in the following example:
+
+~~~R
+myHashTable <- createJavaObject("java.util.Hashtable")
+myHashTable$put("Monday", as.integer(1))
+myHashTable$put("Tuesday", as.integer(5))
+myHashTable$put("Wednesday", as.integer(7))
+
+iterator <- myHashTable$keySet()$iterator()
+while(iterator$hasNext()) {
+  key <- callJavaMethod(iterator, "next")
+  value <- myHashTable$get(key)
+  print(paste("Key:", key, "; Value:", value))
+}
+~~~
+
+~~~R
+[1] "Key: Tuesday ; Value: 5"
+[1] "Key: Wednesday ; Value: 7"
+[1] "Key: Monday ; Value: 1"
+> 
+~~~
+
+Note that calling the <code>next</code> of the <code>Iterator<\code> class through the <code>$</code> operator is misinterpreted by the R interpreter. A workaround consists of using the <code>callJavaMethod</code> function instead.
