@@ -1,4 +1,4 @@
-**IMPORTANT: The j4r_server library is not a production server in the sense that it does not have the security features to be exposed on the Web. It can be used as a public server on a trusted network such as a local area network (LAN).**
+**IMPORTANT: The j4r_server library is not a production server in the sense that it does not have the security features to be exposed on the Web. It should be used as a public server only on trusted networks such as a local area network (LAN).**
 
 
 Download the latest version of the j4r_server Java library [here](https://github.com/CWFC-CCFB/J4R_server/releases). Once the j4r_server.jar file has been added to the classpath of your Java application, a public server can be created as follows:
