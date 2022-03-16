@@ -1,4 +1,4 @@
-Download the latest j4r Java library [here](https://sourceforge.net/projects/repiceasource/files/java%20library/). Once the j4r.jar file has been added to the classpath of the Java application, a public server can be created as follows:
+Download the latest version of the j4r_server Java library [here](https://github.com/CWFC-CCFB/J4R_server/releases). Once the j4r_server.jar file has been added to the classpath of your Java application, a public server can be created as follows:
 
 ~~~Java
 Object myMainInstance = new ArrayList();  // here change the constructor of ArrayList for that of the application
