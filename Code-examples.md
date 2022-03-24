@@ -11,7 +11,7 @@ Server started
 > 
 ~~~
 
-**IMPORTANT:** Since version 1.1.4, the JVM is always started in the headless mode, which means that windows cannot be displayed. To know how to use the graphical capabilities of Java, see the [Known issues Section](https://github.com/CWFC-CCFB/J4R/wiki/Code-examples#known-issues). 
+**IMPORTANT:** Since version 1.1.4, the JVM is always started in the headless mode, which means that windows and dialogs cannot be displayed. To know how to use them, see the [Known issues Section](https://github.com/CWFC-CCFB/J4R/wiki/Code-examples#known-issues). 
 
 # Shutting down Java
 
@@ -425,3 +425,7 @@ by
 ~~~R
   key <- callJavaMethod(iterator, "next")
 ~~~
+
+## Using Java windows and dialogs from R
+
+Since version 1.1.4, J4R instantiates the Java Virtual Machine in headless model, that is with no graphic display. 
