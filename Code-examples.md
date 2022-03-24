@@ -395,7 +395,7 @@ java.awt.HeadlessException
 > 
 ~~~
 
-To instantiate a standard (non headless) JVM, the argument headless must be set to false in the <code>connectToJava</code> function. The following code ensures that the dialog will be displayed provided that the JVM can be started in a standard configuration:
+To instantiate a standard (non headless) JVM, the argument headless must be set to false in the <code>connectToJava</code> function. The following code ensures that the dialog will be displayed provided that the JVM accepts a standard (non headless) configuration:
 
 ~~~R
 connectToJava(headless = F)
