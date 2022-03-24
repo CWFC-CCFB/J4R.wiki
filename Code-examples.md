@@ -373,6 +373,11 @@ while(iterator$hasNext()) {
 
 Note that calling the <code>next</code> method of the <code>Iterator</code> class through the <code>$</code> operator (e.g. <code>myIterator$next()</code>) is misinterpreted by the R interpreter (see [Known issues](https://github.com/CWFC-CCFB/J4R/wiki/Code-examples#calling-the-next-method-in-java-using-the--operator)). A workaround consists of using the <code>callJavaMethod</code> function instead.
 
+
+# Using Java dialogs and windows
+
+Since version 1.1.4, J4R instantiates the Java Virtual Machine in headless model, that is with no graphic display. 
+
 # Known issues
 
 ## Calling String methods on class names fails in J4R
@@ -426,6 +431,4 @@ by
   key <- callJavaMethod(iterator, "next")
 ~~~
 
-## Using Java windows and dialogs from R
 
-Since version 1.1.4, J4R instantiates the Java Virtual Machine in headless model, that is with no graphic display. 
