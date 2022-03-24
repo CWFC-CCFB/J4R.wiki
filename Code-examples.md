@@ -376,7 +376,40 @@ Note that calling the <code>next</code> method of the <code>Iterator</code> clas
 
 # Using Java dialogs and windows
 
-Since version 1.1.4, J4R instantiates the Java Virtual Machine in headless model, that is with no graphic display. 
+Since version 1.1.4, J4R instantiates the Java Virtual Machine in headless model, that is with no graphic display. Running the following code:
+
+~~~R
+nullComponent <- createJavaObject("java.awt.Component", isNullObject = T)
+callJavaMethod("javax.swing.JOptionPane", "showConfirmDialog",
+                  nullComponent,
+                  "Did you see the jabberwock?",
+                  "Question?",
+                  getJavaField("javax.swing.JOptionPane", "YES_NO_OPTION"),
+                  getJavaField("javax.swing.JOptionPane", "QUESTION_MESSAGE"))
+~~~
+will inevitably throw a Headless exception:
+
+~~~R
+Error in .checkForExceptionInCallback(callback) : 
+java.awt.HeadlessException 
+> 
+~~~
+
+To instantiate a standard (non headless) JVM, the argument headless must be set to false in the <code>connectToJava</code> function. The following code ensures that the dialog will be displayed provided that the JVM can be started in a standard configuration:
+
+~~~R
+connectToJava(headless = F)
+nullComponent <- createJavaObject("java.awt.Component", isNullObject = T)
+callJavaMethod("javax.swing.JOptionPane", "showConfirmDialog",
+                  nullComponent,
+                  "Did you see the jabberwock?",
+                  "Question?",
+                  getJavaField("javax.swing.JOptionPane", "YES_NO_OPTION"),
+                  getJavaField("javax.swing.JOptionPane", "QUESTION_MESSAGE"))
+~~~
+
+
+
 
 # Known issues
 
