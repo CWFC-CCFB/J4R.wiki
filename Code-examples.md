@@ -11,6 +11,8 @@ Server started
 > 
 ~~~
 
+**IMPORTANT:** Since version 1.1.4, the JVM is always started in the headless mode, which means that windows cannot be displayed. To know how to use the graphical capabilities of Java, see the [Known Issues Section](https://github.com/CWFC-CCFB/J4R/wiki/Code-examples#known-issues). 
+
 # Shutting down Java
 
 The server is shutted down through the <code>shutdownJava</code> function: 
@@ -25,8 +27,6 @@ Shutting down application...
 Done.
 > 
 ~~~
-
-Since version 1.1.4, the JVM is always started in the headless mode, which means that windows cannot be displayed. To know how to use the graphical capabilities of Java, see the [Known Issues Section](https://github.com/CWFC-CCFB/J4R/wiki/Code-examples#known-issues). 
 
 # Instantiation of Java object
 
