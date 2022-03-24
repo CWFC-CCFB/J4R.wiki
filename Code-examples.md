@@ -11,7 +11,7 @@ Server started
 > 
 ~~~
 
-**IMPORTANT:** Since version 1.1.4, the JVM is always started in the headless mode, which means that windows and dialogs cannot be displayed. To know how to use them, see the [Known issues Section](https://github.com/CWFC-CCFB/J4R/wiki/Code-examples#known-issues). 
+**IMPORTANT:** Since version 1.1.4, the JVM is always started in the headless mode, which means that windows and dialogs cannot be displayed. To know how to use them, see the ["Using Java dialogs and windows"](https://github.com/CWFC-CCFB/J4R/wiki/Code-examples#using-java-dialogs-and-windows) section. 
 
 # Shutting down Java
 
