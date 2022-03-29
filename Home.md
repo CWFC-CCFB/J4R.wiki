@@ -137,6 +137,7 @@ Project | Description | Link
 ---------- | ---------- | ----------  
 CAT | A carbon accounting tool for forests | https://sourceforge.net/p/lerfobforesttools/wiki/CAT/
 Nodus | A transportation network modeling software |  http://nodus.uclouvain.be
+BioSimClient_R | A client for the BioSIM Web API | https://github.com/RNCan/BioSimClient_R
 
 # Version history
 
