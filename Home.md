@@ -106,8 +106,7 @@ Function | Private server | Public server
 J4R has been tested on Linux and Windows. To install the latest release version, you can copy and paste these lines in your R console:
 
 ~~~R
-library(remotes)
-install_github("CWFC-CCFB/J4R")
+install.packages("https://sourceforge.net/projects/repiceasource/files/latest/download", repos = NULL,  type="source")
 ~~~
 
 ~~~R
