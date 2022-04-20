@@ -143,6 +143,8 @@ BioSimClient_R | A client for the BioSIM Web API | https://github.com/RNCan/BioS
 
 Date | Version released | REpicea revision | Features and fixed bugs | Comments
 ---------- | ---------- | ---------- | ---------- | ------ 
+2022-04-19 | [1.1.5](https://sourceforge.net/projects/repiceasource/files/J4R_1.1.5.tar.gz) | n/a | | Extension path can now handle more than one path (Bug [#GH3](https://github.com/CWFC-CCFB/J4R/issues/3))
+2022-03-16 | [1.1.4](https://sourceforge.net/projects/repiceasource/files/J4R_1.1.4.tar.gz) | n/a | | Dealing with headless JVM (Bug [#GH1](https://github.com/CWFC-CCFB/J4R/issues/1))
 2022-01-21 | [1.1.1-228](https://sourceforge.net/projects/repiceasource/files/J4R_1.1.1-228.tar.gz) | n/a | | Complying with Java 17
 2021-08-17 | [1.1.0-224](https://sourceforge.net/projects/repiceasource/files/J4R_1.1.0-224.tar.gz) | n/a | Bug [#63](https://sourceforge.net/p/repiceasource/tickets/63/) | Minor bug fixed
 2021-06-03 | [1.1.0-223](https://sourceforge.net/projects/repiceasource/files/J4R_1.1.0-223.tar.gz) | n/a | Bug [#62](https://sourceforge.net/p/repiceasource/tickets/62/) | Minor bug fixed
