@@ -142,6 +142,7 @@ BioSimClient_R | A client for the BioSIM Web API | https://github.com/RNCan/BioS
 
 Date | Version released | REpicea revision | Features and fixed bugs | Comments
 ---------- | ---------- | ---------- | ---------- | ------ 
+2022-09-13 | [1.1.9](https://sourceforge.net/projects/repiceasource/files/J4R_1.1.9.tar.gz) | n/a | Bugs [#10](https://github.com/CWFC-CCFB/J4R/issues/10) and [#JS17](https://github.com/CWFC-CCFB/j4r_server/issues/17) | Spaces in paths are now properly handled
 2022-09-06 | [1.1.8](https://sourceforge.net/projects/repiceasource/files/J4R_1.1.8.tar.gz) | n/a | Bug [#JS15](https://github.com/CWFC-CCFB/j4r_server/issues/15) | Arrays are now properly handled in the parameter types when scoring the methods
 2022-06-07 | [1.1.7](https://sourceforge.net/projects/repiceasource/files/J4R_1.1.7.tar.gz) | n/a | Feature [#JS1](https://github.com/CWFC-CCFB/j4r_server/issues/1) and Bug [#JS10](https://github.com/CWFC-CCFB/j4r_server/issues/10) | Adding logging feature and removing all references to awt package
 2022-05-23 | [1.1.6](https://sourceforge.net/projects/repiceasource/files/J4R_1.1.6.tar.gz) | n/a | Bugs [#JS8](https://github.com/CWFC-CCFB/j4r_server/issues/8) and [#JS10](https://github.com/CWFC-CCFB/j4r_server/issues/10) | References to UIMonitor class removed and implementing a scoring algorithm for constructors
