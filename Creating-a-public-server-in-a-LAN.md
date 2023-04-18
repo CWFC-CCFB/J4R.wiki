@@ -52,3 +52,15 @@ The j4r_server library can be run as the main application with the existing Java
 ~~~
 java -cp j4r_server.jar j4r.app.Startup -ports 0 -backdoorports 0:0 -public on 
 ~~~ 
+
+Setting the ports to 0 allows Java to randomly select ports that are available. The server should start with the following information: 
+
+~~~
+> java -cp j4r_server.jar j4r.app.Startup -ports 0 -backdoorports 0:0 -public on 
+Security key is set to 2070283322
+Listening to port 58220
+Emergency port is 58221
+Garbage collection port is 58222
+Apr 18, 2023 11:28:40 AM j4r.net.server.AbstractServer startReceiverThread
+INFOS: Server started
+~~~
