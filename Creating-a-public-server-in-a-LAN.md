@@ -1,6 +1,6 @@
 **IMPORTANT: The j4r_server library is not a production server in the sense that it does not have the security features to be exposed on the Web. It should be used as a public server only on trusted networks such as a local area network (LAN).**
 
-There are two different ways the j4r_server library can be used as a public server. Both require the latest version of the library, which is available at [https://github.com/CWFC-CCFB/J4R_server/releases](https://github.com/CWFC-CCFB/J4R_server/releases). 
+There are two different ways the j4r_server library can be used as a public server. Both require the latest version of the library, which is available at [https://sourceforge.net/projects/repiceasource/files/java%20library/](https://sourceforge.net/projects/repiceasource/files/java%20library/). 
 
 ## Using j4r_server from a Java application
 
