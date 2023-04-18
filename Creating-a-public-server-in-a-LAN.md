@@ -4,7 +4,7 @@ There are two different ways the j4r_server library can be used as a public serv
 
 ## Using j4r_server from a Java application
 
-You need to add the j4r_server.jar file to the classpath of your Java application. Once this is done, a public server can be created as follows:
+You need to add the j4r_server.jar file to the class path of your Java application. Once this is done, a public server can be created as follows:
 
 ~~~Java
 Object myMainInstance = new ArrayList();  // here change the constructor of ArrayList for that of the application
@@ -47,7 +47,7 @@ connectToJava(host="192.168.0.194", port = 18000, internalPort = 50000:50001, pu
 
 ## Running j4r_server as a Java application
 
-The j4r_server library can be run as the main application with the existing Java application being specified in the classpath. The server can be started as follows:
+The j4r_server library can be run as the main application with the existing Java application being specified in the class path. The server can be started as follows:
 
 ~~~
 java -cp j4r_server.jar j4r.app.Startup -ports 0 -backdoorports 0:0 -public on 
@@ -65,11 +65,11 @@ Apr 18, 2023 11:28:40 AM j4r.net.server.AbstractServer startReceiverThread
 INFOS: Server started
 ~~~
 
-The application can be accessed through the j4r_server application through the classpath declaration. For instance, if the classes of a Java application are in the "bin" folder, then it can be integrated as follows:
+The application can be accessed through the j4r_server application through the class path declaration. For instance, if the classes of a Java application are in the "bin" folder, then it can be integrated as follows:
 
 ~~~
 java -cp myAppPath/class;j4r_server.jar j4r.app.Startup -ports 0 -backdoorports 0:0 -public on 
 ~~~ 
 
-More information on the classpath declaration can be found at [https://docs.oracle.com/javase/7/docs/technotes/tools/windows/classpath.html](https://docs.oracle.com/javase/7/docs/technotes/tools/windows/classpath.html). 
+More information on the class path declaration can be found at [https://docs.oracle.com/javase/7/docs/technotes/tools/windows/classpath.html](https://docs.oracle.com/javase/7/docs/technotes/tools/windows/classpath.html). 
 
