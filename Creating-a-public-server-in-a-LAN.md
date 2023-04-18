@@ -44,3 +44,11 @@ In the previous example, it is assumed that the server is running on the local h
 require(J4R)
 connectToJava(host="192.168.0.194", port = 18000, internalPort = 50000:50001, public=T, key=212)
 ~~~
+
+## Running j4r_server as a Java application
+
+The j4r_server library can be run as the main application with the existing Java application being specified in the classpath. The server can be started as follows:
+
+~~~
+java -cp j4r_server.jar j4r.app.Startup -ports 18000 -backdoorports 50000:50001 -public on -key 212
+~~~ 
