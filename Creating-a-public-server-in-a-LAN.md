@@ -50,5 +50,5 @@ connectToJava(host="192.168.0.194", port = 18000, internalPort = 50000:50001, pu
 The j4r_server library can be run as the main application with the existing Java application being specified in the classpath. The server can be started as follows:
 
 ~~~
-java -cp j4r_server.jar j4r.app.Startup -ports 18000 -backdoorports 50000:50001 -public on -key 212
+java -cp j4r_server.jar j4r.app.Startup -ports 0 -backdoorports 0:0 -public on 
 ~~~ 
