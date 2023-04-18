@@ -64,3 +64,12 @@ Garbage collection port is 58222
 Apr 18, 2023 11:28:40 AM j4r.net.server.AbstractServer startReceiverThread
 INFOS: Server started
 ~~~
+
+The application can be accessed through the j4r_server application through the classpath declaration. For instance, if the classes of a Java application are in the "bin" folder, then it can be integrated as follows:
+
+~~~
+java -cp myAppPath/class;j4r_server.jar j4r.app.Startup -ports 0 -backdoorports 0:0 -public on 
+~~~ 
+
+More information on the classpath declaration can be found at [https://docs.oracle.com/javase/7/docs/technotes/tools/windows/classpath.html](https://docs.oracle.com/javase/7/docs/technotes/tools/windows/classpath.html). 
+
