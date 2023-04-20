@@ -3,7 +3,7 @@
 ## References
 Fortin, M. 2020. Executing native Java code in R: an approach based on a local server. PeerJ Computer Science 6:e300. DOI: [10.7717/peerj-cs.300](https://doi.org/10.7717/peerj-cs.300).
 
-Fortin, M. 2023. Package J4R. Version 1.2.0 [PDF documentation](https://github.com/CWFC-CCFB/J4R/files/8371261/J4R_1.2.0.pdf).
+Fortin, M. 2023. Package J4R. Version 1.2.0 [PDF documentation](https://github.com/CWFC-CCFB/J4R/files/11287593/J4R_1.2.0.pdf)
 
 ## Introduction
 
