@@ -136,7 +136,7 @@ BioSimClient_R | A client for the BioSIM Web API | https://github.com/RNCan/BioS
 
 Date | Version released | REpicea revision | Features and fixed bugs | Comments
 ---------- | ---------- | ---------- | ---------- | ------ 
-2024-01-28 | [1.2.2](https://sourceforge.net/projects/repiceasource/files/J4R_1.2.2.tar.gz) | n/a | Bugs [#16](https://github.com/CWFC-CCFB/J4R/issues/16) and [#17](https://github.com/CWFC-CCFB/J4R/issues/17) | setPathJava function now works with path containing spaces
+2024-01-28 | [1.2.2](https://sourceforge.net/projects/repiceasource/files/J4R_1.2.2.tar.gz) | n/a | Bugs [#16](https://github.com/CWFC-CCFB/J4R/issues/16) and [#17](https://github.com/CWFC-CCFB/J4R/issues/17) | setJavaPath function now works with paths containing spaces
 2023-05-03 | [1.2.1](https://sourceforge.net/projects/repiceasource/files/J4R_1.2.1.tar.gz) | n/a | Bug [#JS24](https://github.com/CWFC-CCFB/j4r_server/issues/24) | Class path can now be checked for patterns on public servers.
 2023-04-20 | [1.2.0](https://sourceforge.net/projects/repiceasource/files/J4R_1.2.0.tar.gz) | n/a | Bugs [#12](https://github.com/CWFC-CCFB/J4R/issues/12) | JVM bootstrapping has been removed. R now directly starts the JVM.
 2022-09-13 | [1.1.9](https://sourceforge.net/projects/repiceasource/files/J4R_1.1.9.tar.gz) | n/a | Bugs [#10](https://github.com/CWFC-CCFB/J4R/issues/10) and [#JS17](https://github.com/CWFC-CCFB/j4r_server/issues/17) | Spaces in paths are now properly handled
