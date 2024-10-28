@@ -94,6 +94,9 @@ Function | Private server | Public server
 <code>addToClassPath</code>| Dynamically add a JAR file or a directory to the classpath | Throw an exception
 <code>setJavaPath</code> | Set the path to Java on the local host | No effect
 
+### Logging (since version 1.2.3) ###
+
+There is a dedicated logger on the Java end, which is accessible through the <code>getMainLoggerInstance</code> function. By default, this logger logs to a file that bears the name J4RServerYYYY_MM_DD.log, where YYYY, MM and DD are the current year, month and day, respectively. The <code>getMainLoggerInstance</code> function returns a Java reference to the logger instance. It can be used as a parent for delegated loggers. The log level can be set through the <code>setLogLevel</code> function, using the Java nomenclature: SEVERE, WARNING, INFO, FINE, FINER, or FINEST.
 
 ## How to install the J4R package
 
