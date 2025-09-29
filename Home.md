@@ -139,6 +139,8 @@ BioSimClient_R | A client for the BioSIM Web API | https://github.com/RNCan/BioS
 
 Date | Version released | REpicea revision | Features and fixed bugs | Comments
 ---------- | ---------- | ---------- | ---------- | ------ 
+2025-09-29 | [1.3.0](https://sourceforge.net/projects/repiceasource/files/J4R_1.3.0.tar.gz) | n/a | PR [#23](https://github.com/CWFC-CCFB/J4R/pull/23) | The add-opens JVM option is now available through the addOpens argument in the connectToJava function.
+2025-08-13 | [1.2.4](https://sourceforge.net/projects/repiceasource/files/J4R_1.2.4.tar.gz) | n/a | PR [#29](https://github.com/CWFC-CCFB/j4r_server/pull/29) | Server log now saved to java temporary directory.
 2024-10-28 | [1.2.3](https://sourceforge.net/projects/repiceasource/files/J4R_1.2.3.tar.gz) | n/a | Feature [#16](https://github.com/CWFC-CCFB/J4R/issues/19) | Better logging and access to the main logger.
 2024-01-28 | [1.2.2](https://sourceforge.net/projects/repiceasource/files/J4R_1.2.2.tar.gz) | n/a | Bugs [#16](https://github.com/CWFC-CCFB/J4R/issues/16) and [#17](https://github.com/CWFC-CCFB/J4R/issues/17) | setJavaPath function now works with paths containing spaces
 2023-05-03 | [1.2.1](https://sourceforge.net/projects/repiceasource/files/J4R_1.2.1.tar.gz) | n/a | Bug [#JS24](https://github.com/CWFC-CCFB/j4r_server/issues/24) | Class path can now be checked for patterns on public servers.
