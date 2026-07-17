@@ -100,7 +100,11 @@ There is a dedicated logger on the Java end, which is accessible through the <co
 
 ## How to install the J4R package
 
-J4R has been tested on Linux and Windows. To install the latest release version, you can copy and paste this line in your R console:
+J4R has been tested on Linux and Windows. There are two options to install the latest release version. 
+
+### From SourceForge
+
+You can copy and paste this line in your R console:
 
 ~~~R
 install.packages("https://sourceforge.net/projects/repiceasource/files/latest/download", repos = NULL,  type="source")
@@ -124,6 +128,14 @@ downloaded 3.1 MB
 ** testing if installed package can be loaded
 * DONE (J4R)
 > 
+~~~
+
+### From GitHub
+
+Alternatively, you can install the remotes package and copy and paste this line in your R console:
+
+~~~
+remotes::install_github("CWFC-CCFB/J4R")
 ~~~
 
 # Some projects using J4R
